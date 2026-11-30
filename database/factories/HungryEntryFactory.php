@@ -17,7 +17,9 @@ class HungryEntryFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'date' => fake()->date(),
+            'time' => fake()->time('H:i'),
+            'note' => null,
         ];
     }
 }

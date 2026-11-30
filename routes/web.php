@@ -1,18 +1,8 @@
 <?php
 
-use App\Models\HungryEntry;
+use App\Http\Controllers\HungryEntryController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome', [
-        'entries' => HungryEntry::orderBy('time', 'asc')->limit(5)->get(),
-    ]);
-})->name('dashboard');
-
-Route::post('/store', function () {
-    HungryEntry::create([
-        'date' => request('date'),
-        'time' => request('time'),
-    ]);
-    return redirect()->route('dashboard');
-})->name('store');
+Route::get('/', [HungryEntryController::class, 'index'])->name('dashboard');
+Route::post('/store', [HungryEntryController::class, 'store'])->name('store');
+Route::delete('/entries/{hungryEntry}', [HungryEntryController::class, 'destroy'])->name('entries.destroy');

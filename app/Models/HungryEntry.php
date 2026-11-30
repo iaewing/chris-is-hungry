@@ -12,5 +12,19 @@ class HungryEntry extends Model
     use HasFactory;
     use SoftDeletes;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'date',
+        'time',
+        'note',
+    ];
+
+    public function getFormattedDateAttribute(): string
+    {
+        return \Illuminate\Support\Carbon::parse($this->date)->format('M j, Y');
+    }
+
+    public function getFormattedTimeAttribute(): string
+    {
+        return \Illuminate\Support\Carbon::parse($this->time)->format('g:i A');
+    }
 }
