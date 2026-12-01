@@ -55,7 +55,7 @@ pub async fn index() -> laravel::Result<View> {
     let recent_views: Vec<_> = recent_entries.iter().map(HungryEntry::to_view).collect();
     let earliest_pb = entry_views.first().map(|e| e.formatted_time.clone());
 
-    let now = laravel::now();
+    let now = local_now();
     let now_time_label = now.format("%-I:%M %p");
     let today_date = now.format("%Y-%m-%d");
     let now_time_input = now.format("%H:%M");
@@ -82,7 +82,7 @@ pub async fn store(Valid(input): Valid<StoreHungryEntry>) -> laravel::Result<Red
         .map(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "true" | "on" | "yes"))
         .unwrap_or(false);
 
-    let now = laravel::now();
+    let now = local_now();
     let now_date = now.date();
     let now_time = civil::time(now.hour(), now.minute(), 0, 0);
 
@@ -148,4 +148,10 @@ pub async fn destroy(Params(id): Params<i64>) -> laravel::Result<Redirect> {
     .await?;
 
     Ok(redirect!(index).with("status", "False alarm — entry removed."))
+}
+
+fn local_now() -> laravel::time::ZonedDateTime {
+    let tz = std::env::var("APP_TIMEZONE").unwrap_or_else(|_| "America/Toronto".to_owned());
+    let utc = laravel::now();
+    utc.in_tz(&tz).unwrap_or(utc)
 }

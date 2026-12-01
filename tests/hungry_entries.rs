@@ -41,7 +41,7 @@ async fn storing_an_entry_normalizes_time_saves_optional_note_and_flashes_record
 async fn the_right_now_button_logs_the_current_date_and_time_ignoring_backdated_inputs(
     app: Application,
 ) -> laravel::Result<()> {
-    let fixed: Timestamp = "2026-11-30T08:17:00Z".parse().unwrap();
+    let fixed: Timestamp = "2026-11-30T13:17:00Z".parse().unwrap();
     app.travel_to(fixed);
 
     app.post("/store")
